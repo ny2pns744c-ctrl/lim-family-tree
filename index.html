@@ -7,7 +7,7 @@
 <form id="f"><h1>家谱</h1><p>请输入家人给您的密码。</p><label for="pw">密码</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><label class="r" style="margin-top:12px"><input type="checkbox" id="sh">显示密码</label><label class="r" style="margin-top:2px"><input type="checkbox" id="rm">在这台设备上记住</label><button id="go">打开</button><div id="er" role="alert"></div></form>
 <script>
 {
-const C={"id": "6868b8bf", "salt": "aGi4v2XfjSH/OwJw071Lcg==", "it": 1000000, "core": "x/081.bin"},$=i=>document.getElementById(i),S=crypto.subtle,b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),KN='lockkey-'+C.id;
+const C={"id": "d43ccdb9", "salt": "1DzNuQdqNrYePiko5K/k8Q==", "it": 1000000, "core": "x/081.bin"},$=i=>document.getElementById(i),S=crypto.subtle,b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),KN='lockkey-'+C.id;
 let o='';for(let r=150;r<740;r+=62)o+=`<circle r="${r}" fill="none" stroke="#e4e0d2" stroke-width="${44}" stroke-dasharray="${r%3?52:58} 5" opacity="${(1.05-r/900).toFixed(2)}"/>`;$('rg').innerHTML=o;
 const get=async(f,k)=>{const r=await fetch(f,{cache:'force-cache'});if(!r.ok)throw Error('net');const a=new Uint8Array(await r.arrayBuffer());return S.decrypt({name:'AES-GCM',iv:a.subarray(0,12),additionalData:new TextEncoder().encode(f)},k,a.subarray(12))};
 const open=async raw=>{const k=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']);const d=JSON.parse(new TextDecoder().decode(await get(C.core,k)));
